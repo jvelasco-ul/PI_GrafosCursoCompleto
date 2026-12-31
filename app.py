@@ -33,50 +33,85 @@ st.markdown("""
         letter-spacing: 1px;
     }
 
-    /* --- BARRA LATERAL --- */
+    /* --- BARRA LATERAL (Colores uniformes y legibles) --- */
     section[data-testid="stSidebar"] {
-        background-color: rgba(15, 23, 42, 0.95);
-        border-right: 1px solid rgba(255, 255, 255, 0.1);
+        background: linear-gradient(180deg, #0f172a 0%, #16213e 100%);
+        border-right: 1px solid rgba(255, 102, 0, 0.25);
     }
-    /* Solo las etiquetas y subtítulos (fuera de los recuadros) en blanco */
     section[data-testid="stSidebar"] label p,
-    section[data-testid="stSidebar"] h1,
-    section[data-testid="stSidebar"] h2,
-    section[data-testid="stSidebar"] h3 {
-        color: #f8fafc !important;
+    section[data-testid="stSidebar"] label {
+        color: #e2e8f0 !important;
+        font-weight: 500 !important;
+        font-size: 0.9rem !important;
     }
-    /* Recuadros de entrada oscuros con texto blanco (mantienen su estilo) */
+    section[data-testid="stSidebar"] h3 {
+        color: #ff9933 !important;
+        font-size: 1rem !important;
+        border-bottom: 1px solid rgba(255, 153, 51, 0.3);
+        padding-bottom: 4px;
+        margin-top: 12px;
+    }
+
+    /* Cajas numéricas (fondo + botones - / + unificados) */
+    section[data-testid="stSidebar"] div[data-baseweb="input"],
+    section[data-testid="stSidebar"] div[data-testid="stNumberInputContainer"] {
+        background-color: #1e293b !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        border-radius: 8px !important;
+    }
     section[data-testid="stSidebar"] input {
         color: #ffffff !important;
-        background-color: rgba(30, 41, 59, 0.9) !important;
+        background-color: transparent !important;
+        -webkit-text-fill-color: #ffffff !important;
     }
-    section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
-        background-color: rgba(30, 41, 59, 0.9) !important;
-        color: #ffffff !important;
-        border-color: rgba(255, 255, 255, 0.2) !important;
+    section[data-testid="stSidebar"] div[data-testid="stNumberInputContainer"] button {
+        background-color: #334155 !important;
+        color: #ff9933 !important;
+        border: none !important;
     }
-    section[data-testid="stSidebar"] div[data-baseweb="select"] span {
+    section[data-testid="stSidebar"] div[data-testid="stNumberInputContainer"] button:hover {
+        background-color: #ff6600 !important;
         color: #ffffff !important;
     }
 
-    /* --- TARJETAS DE RESULTADOS (Sin cambiar tu marco) --- */
-    div[data-testid="stMetric"] {
+    /* Selectbox (Unidad P1, P3, Potencia) */
+    section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
+        background-color: #1e293b !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        border-radius: 8px !important;
+        color: #ffffff !important;
+    }
+    section[data-testid="stSidebar"] div[data-baseweb="select"] * {
+        color: #ffffff !important;
+        fill: #ff9933 !important;
+    }
+
+    /* --- TARJETAS DE RESULTADOS (Mismo marco, contraste 100% garantizado) --- */
+    .result-card {
         background: rgba(255, 255, 255, 0.06);
         border: 1px solid rgba(255, 255, 255, 0.12);
         border-left: 4px solid #ff6600;
-        padding: 12px 15px;
+        padding: 12px 16px;
         border-radius: 10px;
+        margin-bottom: 12px;
     }
-    /* Nombre del resultado (ej: "Trabajo Bomba (w_bomba)") en blanco */
-    div[data-testid="stMetricLabel"],
-    div[data-testid="stMetricLabel"] * {
-        color: #f8fafc !important;
-        font-weight: 600 !important;
+    .result-label {
+        color: #cbd5e1;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 4px;
     }
-    /* Valor numérico del resultado */
-    div[data-testid="stMetricValue"] {
-        color: #ffffff !important;
+    .result-value {
+        color: #ffffff;
         font-family: 'Orbitron', sans-serif;
+        font-size: 1.65rem;
+        font-weight: 700;
+    }
+    .result-ref {
+        color: #38bdf8;
+        font-size: 0.8rem;
+        margin-top: 3px;
+        font-weight: 500;
     }
 
     .header-box {
@@ -97,7 +132,6 @@ st.markdown("""
     }
 </style>
 """, unsafe_allow_html=True)
-
 # ---------------------------------------------------------
 # 2. CABECERA CON TU LOGO
 # ---------------------------------------------------------
@@ -322,7 +356,25 @@ with col_grafo:
 
 with col_res:
     st.subheader("📊 Resultados Validados")
-    st.metric("Trabajo Bomba (w_bomba)", f"{w_bomba.magnitude:.2f} kJ/kg")
-    st.metric("Entrada de Calor (q_in)", f"{q_in.magnitude:.2f} kJ/kg", delta="Ref: 3191.42 kJ/kg")
-    st.metric("Eficiencia Térmica (η)", f"{eficiencia * 100:.2f} %", delta="Ref: 42.3%")
-    st.metric("Flujo Másico Vapor (ṁ)", f"{m_vapor.magnitude:.2f} kg/s", delta="Ref: 14.82 kg/s")
+
+    st.markdown(f"""
+    <div class="result-card">
+        <div class="result-label">Trabajo Bomba (w_bomba)</div>
+        <div class="result-value">{w_bomba.magnitude:.2f} kJ/kg</div>
+    </div>
+    <div class="result-card">
+        <div class="result-label">Entrada de Calor (q_in)</div>
+        <div class="result-value">{q_in.magnitude:.2f} kJ/kg</div>
+        <div class="result-ref">↑ Ref: 3191.42 kJ/kg</div>
+    </div>
+    <div class="result-card">
+        <div class="result-label">Eficiencia Térmica (η)</div>
+        <div class="result-value">{eficiencia * 100:.2f} %</div>
+        <div class="result-ref">↑ Ref: 42.3%</div>
+    </div>
+    <div class="result-card">
+        <div class="result-label">Flujo Másico Vapor (ṁ)</div>
+        <div class="result-value">{m_vapor.magnitude:.2f} kg/s</div>
+        <div class="result-ref">↑ Ref: 14.82 kg/s</div>
+    </div>
+    """, unsafe_allow_html=True)
