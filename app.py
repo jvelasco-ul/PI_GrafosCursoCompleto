@@ -192,7 +192,7 @@ cytoscape_html = f"""
 <style>
     body {{ margin: 0; padding: 0; background: transparent; font-family: 'Roboto', sans-serif; overflow: hidden; }}
     #cy {{
-        width: 100%; height: 500px;
+        width: 100%; height: 390px;
         background: radial-gradient(circle at center, rgba(0, 102, 204, 0.14), rgba(15, 23, 42, 0.9) 80%);
         border: 1px solid rgba(255, 255, 255, 0.15);
         border-radius: 12px;
@@ -265,13 +265,38 @@ cytoscape_html = f"""
 """
 
 # ---------------------------------------------------------
-# 6. INTERFAZ PRINCIPAL: GRAFO + RESULTADOS + LINTER
+# 6. INTERFAZ PRINCIPAL: GRAFO + LINTER | RESULTADOS
 # ---------------------------------------------------------
-col_grafo, col_res = st.columns([2.2, 1])
+col_grafo, col_res = st.columns([2.3, 1])
 
 with col_grafo:
     st.subheader("🗺️ Grafo Interactivo (Arrastrable)")
-    components.html(cytoscape_html, height=520)
+    components.html(cytoscape_html, height=405)
+
+    # Linter de Física y Unidades justo debajo del grafo
+    st.subheader("🛡️ Linter de Física y Unidades")
+    l1, l2, l3 = st.columns(3)
+
+    with l1:
+        if 0 <= x2_val <= 1:
+            if x2_val < 0.85:
+                st.warning(f"⚠️ **Calidad x2 = {x2_val:.3f}**: Humedad >15%. Riesgo de erosión.")
+            else:
+                st.success(f"✅ **Calidad válida:** x2 = {x2_val:.3f}.")
+        else:
+            st.error(f"❌ **Error Físico:** x2 = {x2_val} fuera de [0, 1].")
+
+    with l2:
+        if 0 < eficiencia < 1:
+            st.success(f"✅ **Eficiencia lógica:** {eficiencia*100:.1f}% cumple 2da Ley.")
+        else:
+            st.error("❌ **Error:** η fuera de (0%, 100%).")
+
+    with l3:
+        if 0.001 <= bwr <= 0.05:
+            st.success(f"✅ **BWR normal:** {bwr*100:.2f}% (típico 0.5%–2%).")
+        else:
+            st.error(f"❌ **Unidades:** BWR = {bwr*100:.2f}%. Revisa presiones.")
 
 with col_res:
     st.subheader("📊 Resultados Validados")
@@ -279,23 +304,3 @@ with col_res:
     st.metric("Entrada de Calor (q_in)", f"{q_in.magnitude:.2f} kJ/kg", delta="Ref: 3191.42 kJ/kg")
     st.metric("Eficiencia Térmica (η)", f"{eficiencia * 100:.2f} %", delta="Ref: 42.3%")
     st.metric("Flujo Másico Vapor (ṁ)", f"{m_vapor.magnitude:.2f} kg/s", delta="Ref: 14.82 kg/s")
-
-    st.markdown("---")
-    st.subheader("🛡️ Linter de Física y Unidades")
-    if 0 <= x2_val <= 1:
-        if x2_val < 0.85:
-            st.warning(f"⚠️ Calidad x2 = {x2_val:.3f}: Humedad >15%. Riesgo de erosión en álabes.")
-        else:
-            st.success(f"✅ Calidad válida: x2 = {x2_val:.3f}.")
-    else:
-        st.error(f"❌ Error Físico: x2 = {x2_val} fuera de [0, 1].")
-
-    if 0 < eficiencia < 1:
-        st.success(f"✅ Eficiencia lógica: {eficiencia*100:.1f}% cumple Segunda Ley.")
-    else:
-        st.error("❌ Error Termodinámico: η fuera de (0%, 100%).")
-
-    if 0.001 <= bwr <= 0.05:
-        st.success(f"✅ BWR normal: {bwr*100:.2f}% (0.5% - 2% típico).")
-    else:
-        st.error(f"❌ Alerta de Unidades: BWR = {bwr*100:.2f}%. Revisa unidades de presión.")
