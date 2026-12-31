@@ -68,10 +68,10 @@ st.markdown("""
         border-radius: 10px;
     }
     /* Nombre del resultado (ej: "Trabajo Bomba (w_bomba)") en blanco */
-    div[data-testid="stMetricLabel"] p,
-    div[data-testid="stMetricLabel"] label {
-        color: #e2e8f0 !important;
-        font-weight: 600;
+    div[data-testid="stMetricLabel"],
+    div[data-testid="stMetricLabel"] * {
+        color: #f8fafc !important;
+        font-weight: 600 !important;
     }
     /* Valor numérico del resultado */
     div[data-testid="stMetricValue"] {
