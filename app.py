@@ -20,7 +20,7 @@ st.set_page_config(
 # ---------------------------------------------------------
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap');
 
     .stApp {
         background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
@@ -32,20 +32,34 @@ st.markdown("""
         color: #ff6600 !important;
         letter-spacing: 1px;
     }
+
+    /* --- BARRA LATERAL --- */
     section[data-testid="stSidebar"] {
-        background-color: rgba(15, 23, 42, 0.92);
+        background-color: rgba(15, 23, 42, 0.95);
         border-right: 1px solid rgba(255, 255, 255, 0.1);
     }
-    section[data-testid="stSidebar"] label,
-    section[data-testid="stSidebar"] p,
-    section[data-testid="stSidebar"] span,
-    section[data-testid="stSidebar"] .stMarkdown {
+    /* Solo las etiquetas y subtítulos (fuera de los recuadros) en blanco */
+    section[data-testid="stSidebar"] label p,
+    section[data-testid="stSidebar"] h1,
+    section[data-testid="stSidebar"] h2,
+    section[data-testid="stSidebar"] h3 {
+        color: #f8fafc !important;
+    }
+    /* Recuadros de entrada oscuros con texto blanco (mantienen su estilo) */
+    section[data-testid="stSidebar"] input {
+        color: #ffffff !important;
+        background-color: rgba(30, 41, 59, 0.9) !important;
+    }
+    section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
+        background-color: rgba(30, 41, 59, 0.9) !important;
+        color: #ffffff !important;
+        border-color: rgba(255, 255, 255, 0.2) !important;
+    }
+    section[data-testid="stSidebar"] div[data-baseweb="select"] span {
         color: #ffffff !important;
     }
-    section[data-testid="stSidebar"] input,
-    section[data-testid="stSidebar"] div[data-baseweb="select"] * {
-        color: #0f172a !important;
-    }
+
+    /* --- TARJETAS DE RESULTADOS (Sin cambiar tu marco) --- */
     div[data-testid="stMetric"] {
         background: rgba(255, 255, 255, 0.06);
         border: 1px solid rgba(255, 255, 255, 0.12);
@@ -53,10 +67,18 @@ st.markdown("""
         padding: 12px 15px;
         border-radius: 10px;
     }
+    /* Nombre del resultado (ej: "Trabajo Bomba (w_bomba)") en blanco */
+    div[data-testid="stMetricLabel"] p,
+    div[data-testid="stMetricLabel"] label {
+        color: #e2e8f0 !important;
+        font-weight: 600;
+    }
+    /* Valor numérico del resultado */
     div[data-testid="stMetricValue"] {
         color: #ffffff !important;
         font-family: 'Orbitron', sans-serif;
     }
+
     .header-box {
         background: rgba(0, 0, 0, 0.75);
         border-bottom: 3px solid #ff6600;
