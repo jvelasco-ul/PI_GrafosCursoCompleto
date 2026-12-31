@@ -8,6 +8,9 @@ def render_grafo(elements: list, height: int = 405):
     <html>
     <head>
     <script src="https://unpkg.com/cytoscape@3.29.2/dist/cytoscape.min.js"></script>
+    <!-- KaTeX: Visor matemático rápido y gratuito -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <style>
         body {{ margin: 0; padding: 0; background: transparent; font-family: 'Roboto', sans-serif; overflow: hidden; }}
         #cy {{
@@ -34,9 +37,9 @@ def render_grafo(elements: list, height: int = 405):
             position: absolute;
             top: 12px;
             left: 14px;
-            width: 280px;
-            max-width: 45%;
-            background: rgba(15, 23, 42, 0.94);
+            width: 300px;
+            max-width: 48%;
+            background: rgba(15, 23, 42, 0.95);
             border: 1px solid rgba(255, 102, 0, 0.75);
             border-left: 4px solid #ff6600;
             border-radius: 10px;
@@ -48,58 +51,35 @@ def render_grafo(elements: list, height: int = 405):
             backdrop-filter: blur(6px);
         }}
         #node-info .ni-header {{
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 6px;
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
         }}
         #node-info .ni-badge {{
-            background: #ff6600;
-            color: #fff;
-            font-size: 10px;
-            font-weight: 700;
-            padding: 2px 7px;
-            border-radius: 4px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            background: #ff6600; color: #fff; font-size: 10px; font-weight: 700;
+            padding: 2px 7px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;
         }}
         #node-info .ni-close {{
-            background: transparent;
-            border: none;
-            color: #94a3b8;
-            font-size: 14px;
-            cursor: pointer;
-            font-weight: bold;
+            background: transparent; border: none; color: #94a3b8; font-size: 14px; cursor: pointer; font-weight: bold;
         }}
         #node-info .ni-close:hover {{ color: #fff; }}
         #node-info .ni-title {{
-            font-weight: 700;
-            color: #ffffff;
-            font-size: 13px;
-            margin-bottom: 6px;
-            white-space: pre-line;
+            font-weight: 700; color: #ffffff; font-size: 13px; margin-bottom: 8px; white-space: pre-line;
         }}
         #node-info .ni-expr {{
-            background: rgba(30, 41, 59, 0.9);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(30, 41, 59, 0.95);
+            border: 1px solid rgba(56, 189, 248, 0.35);
             border-radius: 6px;
-            padding: 6px 8px;
-            font-family: 'Courier New', monospace;
+            padding: 8px 10px;
             color: #38bdf8;
-            font-size: 12px;
-            font-weight: bold;
-            margin-bottom: 7px;
+            font-size: 13.5px;
+            margin-bottom: 8px;
+            overflow-x: auto;
+            text-align: center;
         }}
         #node-info .ni-label {{
-            color: #ff9933;
-            font-weight: 700;
-            font-size: 11px;
-            margin-top: 4px;
+            color: #ff9933; font-weight: 700; font-size: 11px; margin-top: 4px;
         }}
         #node-info .ni-text {{
-            color: #cbd5e1;
-            font-size: 11px;
-            line-height: 1.35;
+            color: #cbd5e1; font-size: 11px; line-height: 1.35;
         }}
     </style>
     </head>
@@ -172,7 +152,7 @@ def render_grafo(elements: list, height: int = 405):
             ]
         }});
 
-        // Mostrar detalles al hacer clic en un nodo
+        // Mostrar detalles + renderizar fórmula con KaTeX al hacer clic en un nodo
         cy.on('tap', 'node', function(evt) {{
             var d = evt.target.data();
             document.getElementById('ni-type').innerText = d.type || 'Nodo';
@@ -180,8 +160,12 @@ def render_grafo(elements: list, height: int = 405):
 
             var exprBox = document.getElementById('ni-expr-box');
             if (d.expr) {{
-                exprBox.innerText = d.expr;
                 exprBox.style.display = 'block';
+                try {{
+                    katex.render(d.expr, exprBox, {{ displayMode: true, throwOnError: false }});
+                }} catch (e) {{
+                    exprBox.innerText = d.expr;
+                }}
             }} else {{
                 exprBox.style.display = 'none';
             }}
@@ -205,7 +189,6 @@ def render_grafo(elements: list, height: int = 405):
             document.getElementById('node-info').style.display = 'block';
         }});
 
-        // Ocultar al hacer clic en el fondo vacío
         cy.on('tap', function(evt) {{
             if (evt.target === cy) cerrarInfo();
         }});
