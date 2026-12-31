@@ -274,7 +274,7 @@ with col_grafo:
     components.html(cytoscape_html, height=405)
 
     # Linter de Física y Unidades justo debajo del grafo
-    st.subheader("🛡️ Linter de Física y Unidades")
+    st.subheader("🛡️ Análisis de Física y Unidades")
     l1, l2, l3 = st.columns(3)
 
     with l1:
