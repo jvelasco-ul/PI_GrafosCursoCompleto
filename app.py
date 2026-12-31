@@ -36,6 +36,16 @@ st.markdown("""
         background-color: rgba(15, 23, 42, 0.92);
         border-right: 1px solid rgba(255, 255, 255, 0.1);
     }
+    section[data-testid="stSidebar"] label,
+    section[data-testid="stSidebar"] p,
+    section[data-testid="stSidebar"] span,
+    section[data-testid="stSidebar"] .stMarkdown {
+        color: #ffffff !important;
+    }
+    section[data-testid="stSidebar"] input,
+    section[data-testid="stSidebar"] div[data-baseweb="select"] * {
+        color: #0f172a !important;
+    }
     div[data-testid="stMetric"] {
         background: rgba(255, 255, 255, 0.06);
         border: 1px solid rgba(255, 255, 255, 0.12);
