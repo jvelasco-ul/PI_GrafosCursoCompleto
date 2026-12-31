@@ -74,16 +74,47 @@ st.markdown("""
         color: #ffffff !important;
     }
 
-    /* Selectbox (Unidad P1, P3, Potencia) */
+    /* --- SELECTBOX CERRADO (Unidad seleccionada) --- */
+    section[data-testid="stSidebar"] div[data-baseweb="select"],
     section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
         background-color: #1e293b !important;
         border: 1px solid rgba(255, 255, 255, 0.2) !important;
         border-radius: 8px !important;
-        color: #ffffff !important;
     }
-    section[data-testid="stSidebar"] div[data-baseweb="select"] * {
+    section[data-testid="stSidebar"] div[data-baseweb="select"] div,
+    section[data-testid="stSidebar"] div[data-baseweb="select"] span,
+    section[data-testid="stSidebar"] div[data-baseweb="select"] input {
         color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        background-color: transparent !important;
+    }
+    section[data-testid="stSidebar"] div[data-baseweb="select"] svg {
         fill: #ff9933 !important;
+    }
+
+    /* --- MENÚ DESPLEGABLE (Opciones al abrir) --- */
+    div[data-baseweb="popover"],
+    div[data-baseweb="popover"] > div,
+    div[data-baseweb="menu"],
+    ul[role="listbox"] {
+        background-color: #1e293b !important;
+        border: 1px solid rgba(255, 102, 0, 0.4) !important;
+    }
+    li[role="option"],
+    li[role="option"] div,
+    li[role="option"] span {
+        background-color: transparent !important;
+        color: #f8fafc !important;
+        -webkit-text-fill-color: #f8fafc !important;
+    }
+    li[role="option"]:hover,
+    li[aria-selected="true"] {
+        background-color: #ff6600 !important;
+    }
+    li[role="option"]:hover *,
+    li[aria-selected="true"] * {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
     }
 
     /* --- TARJETAS DE RESULTADOS (Mismo marco, contraste 100% garantizado) --- */
