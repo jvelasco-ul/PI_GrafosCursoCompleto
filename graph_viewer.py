@@ -27,6 +27,80 @@ def render_grafo(elements: list, height: int = 405):
         .hint {{
             position: absolute; bottom: 10px; left: 14px; color: #94a3b8; font-size: 11px; pointer-events: none;
         }}
+
+        /* Panel flotante al hacer clic en un nodo */
+        #node-info {{
+            display: none;
+            position: absolute;
+            top: 12px;
+            left: 14px;
+            width: 280px;
+            max-width: 45%;
+            background: rgba(15, 23, 42, 0.94);
+            border: 1px solid rgba(255, 102, 0, 0.75);
+            border-left: 4px solid #ff6600;
+            border-radius: 10px;
+            padding: 12px 14px;
+            color: #e2e8f0;
+            font-size: 12px;
+            z-index: 100;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(6px);
+        }}
+        #node-info .ni-header {{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }}
+        #node-info .ni-badge {{
+            background: #ff6600;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }}
+        #node-info .ni-close {{
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: bold;
+        }}
+        #node-info .ni-close:hover {{ color: #fff; }}
+        #node-info .ni-title {{
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 13px;
+            margin-bottom: 6px;
+            white-space: pre-line;
+        }}
+        #node-info .ni-expr {{
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 6px;
+            padding: 6px 8px;
+            font-family: 'Courier New', monospace;
+            color: #38bdf8;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }}
+        #node-info .ni-label {{
+            color: #ff9933;
+            font-weight: 700;
+            font-size: 11px;
+            margin-top: 4px;
+        }}
+        #node-info .ni-text {{
+            color: #cbd5e1;
+            font-size: 11px;
+            line-height: 1.35;
+        }}
     </style>
     </head>
     <body>
@@ -35,9 +109,32 @@ def render_grafo(elements: list, height: int = 405):
         <button class="btn" onclick="cy.zoom(cy.zoom()*0.8)">-</button>
         <button class="btn" onclick="cy.fit(cy.elements(), 35)">Encajar Todo (0)</button>
     </div>
+
+    <div id="node-info">
+        <div class="ni-header">
+            <span class="ni-badge" id="ni-type">Nodo</span>
+            <button class="ni-close" onclick="cerrarInfo()">✕</button>
+        </div>
+        <div class="ni-title" id="ni-title"></div>
+        <div id="ni-expr-box" class="ni-expr" style="display:none;"></div>
+        <div id="ni-sup-box" style="display:none;">
+            <div class="ni-label">Supuestos requeridos:</div>
+            <div class="ni-text" id="ni-sup"></div>
+        </div>
+        <div id="ni-fuente-box" style="display:none;">
+            <div class="ni-label">Fuente / Referencia:</div>
+            <div class="ni-text" id="ni-fuente"></div>
+        </div>
+    </div>
+
     <div id="cy"></div>
-    <div class="hint">🖱️ Arrastra cualquier nodo | Rueda del ratón: Zoom | Doble clic en el fondo: Centrar</div>
+    <div class="hint">🖱️ Clic en un nodo: ver ecuación y supuestos | Arrastrar: mover | Doble clic en fondo: centrar</div>
+
     <script>
+        function cerrarInfo() {{
+            document.getElementById('node-info').style.display = 'none';
+        }}
+
         var cy = cytoscape({{
             container: document.getElementById('cy'),
             elements: {elements_json},
@@ -74,6 +171,45 @@ def render_grafo(elements: list, height: int = 405):
                 }}
             ]
         }});
+
+        // Mostrar detalles al hacer clic en un nodo
+        cy.on('tap', 'node', function(evt) {{
+            var d = evt.target.data();
+            document.getElementById('ni-type').innerText = d.type || 'Nodo';
+            document.getElementById('ni-title').innerText = d.label || '';
+
+            var exprBox = document.getElementById('ni-expr-box');
+            if (d.expr) {{
+                exprBox.innerText = d.expr;
+                exprBox.style.display = 'block';
+            }} else {{
+                exprBox.style.display = 'none';
+            }}
+
+            var supBox = document.getElementById('ni-sup-box');
+            if (d.supuestos) {{
+                document.getElementById('ni-sup').innerText = d.supuestos;
+                supBox.style.display = 'block';
+            }} else {{
+                supBox.style.display = 'none';
+            }}
+
+            var fuenteBox = document.getElementById('ni-fuente-box');
+            if (d.fuente) {{
+                document.getElementById('ni-fuente').innerText = d.fuente;
+                fuenteBox.style.display = 'block';
+            }} else {{
+                fuenteBox.style.display = 'none';
+            }}
+
+            document.getElementById('node-info').style.display = 'block';
+        }});
+
+        // Ocultar al hacer clic en el fondo vacío
+        cy.on('tap', function(evt) {{
+            if (evt.target === cy) cerrarInfo();
+        }});
+
         cy.fit(cy.elements(), 35);
         cy.on('dblclick', function(evt) {{
             if (evt.target === cy) cy.fit(cy.elements(), 35);
