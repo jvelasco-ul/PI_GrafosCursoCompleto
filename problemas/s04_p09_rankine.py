@@ -58,17 +58,65 @@ def calcular(d):
 
     # 1. Nodos y aristas del grafo
     elements = [
-        {"data": {"id": "p1", "label": f"P1 = {P1.magnitude:.0f} kPa\nT1 = 500°C", "type": "Variable"}, "position": {"x": 80, "y": 80}},
-        {"data": {"id": "p3", "label": f"P3 = {P3.magnitude:.1f} kPa\nx3 = 0 (Líq. Sat)", "type": "Variable"}, "position": {"x": 80, "y": 240}},
-        {"data": {"id": "wnet_in", "label": f"W_net\n{W_net.magnitude:.0f} kW", "type": "Variable"}, "position": {"x": 80, "y": 400}},
-        {"data": {"id": "e1", "label": f"Estado 1 (Turb. Ent)\nh1 = {h1.magnitude:.1f} kJ/kg", "type": "Estado"}, "position": {"x": 300, "y": 80}},
-        {"data": {"id": "e3", "label": f"Estado 3 (Cond. Sal)\nh3 = {h3.magnitude:.1f} kJ/kg", "type": "Estado"}, "position": {"x": 300, "y": 240}},
-        {"data": {"id": "e4", "label": f"Estado 4 (Bomba Sal)\nw_b = {w_bomba.magnitude:.2f} kJ/kg\nh4 = {h4.magnitude:.2f}", "type": "Equipo"}, "position": {"x": 540, "y": 140}},
-        {"data": {"id": "e2", "label": f"Estado 2 (Turb. Sal)\nx2 = {x2_val:.3f}\nh2 = {h2.magnitude:.1f} kJ/kg", "type": "Equipo"}, "position": {"x": 540, "y": 290}},
-        {"data": {"id": "qin", "label": f"Calor Entrada\nq_in = {q_in.magnitude:.1f} kJ/kg", "type": "Ecuacion"}, "position": {"x": 780, "y": 120}},
-        {"data": {"id": "wneto", "label": f"Trabajo Neto\nw_neto = {w_neto.magnitude:.1f} kJ/kg", "type": "Ecuacion"}, "position": {"x": 780, "y": 290}},
-        {"data": {"id": "eta", "label": f"Eficiencia (η)\n{eficiencia*100:.2f} %", "type": "KPI"}, "position": {"x": 1020, "y": 150}},
-        {"data": {"id": "mvap", "label": f"Flujo Vapor (ṁ)\n{m_vapor.magnitude:.2f} kg/s", "type": "KPI"}, "position": {"x": 1020, "y": 320}},
+        {"data": {
+            "id": "p1", "label": f"P1 = {P1.magnitude:.0f} kPa\nT1 = 500°C", "type": "Variable",
+            "supuestos": "Condición de entrada a turbina (vapor sobrecalentado).",
+            "fuente": "Enunciado Problema 9"
+        }, "position": {"x": 80, "y": 80}},
+        {"data": {
+            "id": "p3", "label": f"P3 = {P3.magnitude:.1f} kPa\nx3 = 0 (Líq. Sat)", "type": "Variable",
+            "supuestos": "Condensador ideal sin caída de presión (P2 = P3).",
+            "fuente": "Enunciado Problema 9"
+        }, "position": {"x": 80, "y": 240}},
+        {"data": {
+            "id": "wnet_in", "label": f"W_net\n{W_net.magnitude:.0f} kW", "type": "Variable",
+            "supuestos": "Potencia neta requerida en régimen estacionario."
+        }, "position": {"x": 80, "y": 400}},
+        {"data": {
+            "id": "e1", "label": f"Estado 1 (Turb. Ent)\nh1 = {h1.magnitude:.1f} kJ/kg", "type": "Estado",
+            "expr": "h1 = h(P1, T1)",
+            "supuestos": "Vapor sobrecalentado. Se lee entalpía y entropía.",
+            "fuente": "Tabla A-6 (Agua sobrecalentada)"
+        }, "position": {"x": 300, "y": 80}},
+        {"data": {
+            "id": "e3", "label": f"Estado 3 (Cond. Sal)\nh3 = {h3.magnitude:.1f} kJ/kg", "type": "Estado",
+            "expr": "h3 = hf(P3),  v3 = vf(P3)",
+            "supuestos": "Líquido saturado (x3 = 0).",
+            "fuente": "Tabla A-5 (Agua saturada)"
+        }, "position": {"x": 300, "y": 240}},
+        {"data": {
+            "id": "e4", "label": f"Estado 4 (Bomba Sal)\nw_b = {w_bomba.magnitude:.2f} kJ/kg\nh4 = {h4.magnitude:.2f}", "type": "Equipo",
+            "expr": "w_bomba = v3 · (P4 - P3)\nh4 = h3 + w_bomba",
+            "supuestos": "Bomba adiabática reversible (isentrópica), líquido incompresible (v ≈ cte), ΔEC = ΔEP = 0."
+        }, "position": {"x": 540, "y": 140}},
+        {"data": {
+            "id": "e2", "label": f"Estado 2 (Turb. Sal)\nx2 = {x2_val:.3f}\nh2 = {h2.magnitude:.1f} kJ/kg", "type": "Equipo",
+            "expr": "x2 = (s2 - sf) / sfg\nh2 = hf + x2 · hfg",
+            "supuestos": "Turbina adiabática reversible (s2 = s1), mezcla líquido-vapor.",
+            "fuente": "Tabla A-5 (a P2 = P3)"
+        }, "position": {"x": 540, "y": 290}},
+        {"data": {
+            "id": "qin", "label": f"Calor Entrada\nq_in = {q_in.magnitude:.1f} kJ/kg", "type": "Ecuacion",
+            "expr": "q_in = h1 - h4",
+            "supuestos": "Caldera isobárica (P4 = P1), sin pérdidas de calor al ambiente, ΔEC = ΔEP = 0."
+        }, "position": {"x": 780, "y": 120}},
+        {"data": {
+            "id": "wneto", "label": f"Trabajo Neto\nw_neto = {w_neto.magnitude:.1f} kJ/kg", "type": "Ecuacion",
+            "expr": "w_neto = (h1 - h2) - w_bomba",
+            "supuestos": "1ra Ley en ciclo cerrado (régimen estacionario)."
+        }, "position": {"x": 780, "y": 290}},
+        {"data": {
+            "id": "eta", "label": f"Eficiencia (η)\n{eficiencia*100:.2f} %", "type": "KPI",
+            "expr": "η = w_neto / q_in",
+            "supuestos": "2da Ley: 0 < η < η_Carnot < 1."
+        }, "position": {"x": 1020, "y": 150}},
+        {"data": {
+            "id": "mvap", "label": f"Flujo Vapor (ṁ)\n{m_vapor.magnitude:.2f} kg/s", "type": "KPI",
+            "expr": "ṁ = W_net / w_neto",
+            "supuestos": "Conservación de masa en el ciclo cerrado (ṁ = cte)."
+        }, "position": {"x": 1020, "y": 320}},
+
+        # Aristas (sin cambios)
         {"data": {"source": "p1", "target": "e1", "label": "Tabla A-6"}},
         {"data": {"source": "p3", "target": "e3", "label": "Tabla A-5"}},
         {"data": {"source": "e3", "target": "e4", "label": "v3·ΔP"}},
