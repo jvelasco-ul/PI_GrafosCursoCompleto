@@ -130,6 +130,22 @@ st.markdown("""
         -webkit-text-fill-color: transparent;
         margin: 0;
     }
+    /* Menú desplegable de unidades (fondo oscuro + texto blanco) */
+    div[data-baseweb="popover"] ul,
+    ul[role="listbox"] {
+        background-color: #1e293b !important;
+        border: 1px solid rgba(255, 102, 0, 0.4) !important;
+    }
+    div[data-baseweb="popover"] li,
+    li[role="option"] {
+        background-color: #1e293b !important;
+        color: #f8fafc !important;
+    }
+    li[role="option"]:hover,
+    li[aria-selected="true"] {
+        background-color: #ff6600 !important;
+        color: #ffffff !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 # ---------------------------------------------------------
