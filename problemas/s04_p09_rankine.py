@@ -74,45 +74,45 @@ def calcular(d):
         }, "position": {"x": 80, "y": 400}},
         {"data": {
             "id": "e1", "label": f"Estado 1 (Turb. Ent)\nh1 = {h1.magnitude:.1f} kJ/kg", "type": "Estado",
-            "expr": "h1 = h(P1, T1)",
+            "expr": r"h_1 = h(P_1, T_1)",
             "supuestos": "Vapor sobrecalentado. Se lee entalpía y entropía.",
             "fuente": "Tabla A-6 (Agua sobrecalentada)"
         }, "position": {"x": 300, "y": 80}},
         {"data": {
             "id": "e3", "label": f"Estado 3 (Cond. Sal)\nh3 = {h3.magnitude:.1f} kJ/kg", "type": "Estado",
-            "expr": "h3 = hf(P3),  v3 = vf(P3)",
+            "expr": r"h_3 = h_f(P_3), \quad v_3 = v_f(P_3)",
             "supuestos": "Líquido saturado (x3 = 0).",
             "fuente": "Tabla A-5 (Agua saturada)"
         }, "position": {"x": 300, "y": 240}},
         {"data": {
             "id": "e4", "label": f"Estado 4 (Bomba Sal)\nw_b = {w_bomba.magnitude:.2f} kJ/kg\nh4 = {h4.magnitude:.2f}", "type": "Equipo",
-            "expr": "w_bomba = v3 · (P4 - P3)\nh4 = h3 + w_bomba",
+            "expr": r"\begin{aligned} w_{\text{bomba}} &= v_3 (P_4 - P_3) \\ h_4 &= h_3 + w_{\text{bomba}} \end{aligned}",
             "supuestos": "Bomba adiabática reversible (isentrópica), líquido incompresible (v ≈ cte), ΔEC = ΔEP = 0."
         }, "position": {"x": 540, "y": 140}},
         {"data": {
             "id": "e2", "label": f"Estado 2 (Turb. Sal)\nx2 = {x2_val:.3f}\nh2 = {h2.magnitude:.1f} kJ/kg", "type": "Equipo",
-            "expr": "x2 = (s2 - sf) / sfg\nh2 = hf + x2 · hfg",
+            "expr": r"\begin{aligned} x_2 &= \frac{s_2 - s_f}{s_{fg}} \\ h_2 &= h_f + x_2 \cdot h_{fg} \end{aligned}",
             "supuestos": "Turbina adiabática reversible (s2 = s1), mezcla líquido-vapor.",
             "fuente": "Tabla A-5 (a P2 = P3)"
         }, "position": {"x": 540, "y": 290}},
         {"data": {
             "id": "qin", "label": f"Calor Entrada\nq_in = {q_in.magnitude:.1f} kJ/kg", "type": "Ecuacion",
-            "expr": "q_in = h1 - h4",
+            "expr": r"q_{\text{in}} = h_1 - h_4",
             "supuestos": "Caldera isobárica (P4 = P1), sin pérdidas de calor al ambiente, ΔEC = ΔEP = 0."
         }, "position": {"x": 780, "y": 120}},
         {"data": {
             "id": "wneto", "label": f"Trabajo Neto\nw_neto = {w_neto.magnitude:.1f} kJ/kg", "type": "Ecuacion",
-            "expr": "w_neto = (h1 - h2) - w_bomba",
+            "expr": r"w_{\text{neto}} = (h_1 - h_2) - w_{\text{bomba}}",
             "supuestos": "1ra Ley en ciclo cerrado (régimen estacionario)."
         }, "position": {"x": 780, "y": 290}},
         {"data": {
             "id": "eta", "label": f"Eficiencia (η)\n{eficiencia*100:.2f} %", "type": "KPI",
-            "expr": "η = w_neto / q_in",
+            "expr": r"\eta = \frac{w_{\text{neto}}}{q_{\text{in}}}",
             "supuestos": "2da Ley: 0 < η < η_Carnot < 1."
         }, "position": {"x": 1020, "y": 150}},
         {"data": {
             "id": "mvap", "label": f"Flujo Vapor (ṁ)\n{m_vapor.magnitude:.2f} kg/s", "type": "KPI",
-            "expr": "ṁ = W_net / w_neto",
+            "expr": r"\dot{m} = \frac{\dot{W}_{\text{net}}}{w_{\text{neto}}}",
             "supuestos": "Conservación de masa en el ciclo cerrado (ṁ = cte)."
         }, "position": {"x": 1020, "y": 320}},
 
